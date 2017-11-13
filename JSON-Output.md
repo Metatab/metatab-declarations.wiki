@@ -19,49 +19,87 @@ Metatab already has a system for generating JSON, but for Metatab files themselv
 
 The process we'll use is generally know as "Unflattening". The forward, "flattening" converts a nested data structure into key/value pairs, where the key is really a path through the nested structure. In fact, the key could actually be a [JSONPath construct](http://goessner.net/articles/JsonPath/), and most likely, would be, at least, very similar. 
 
-For instance, [this JSON Example file](http://json.org/example.html), can be run through [this online flattening tool]() to transform
+For instance, [this JSON Example file](http://json.org/example.html), can be run through [this online flattening tool](http://jsfiddle.net/S2hsS/) to transform
 
 ```json
 {
-    "glossary": {
-        "title": "example glossary",
-		"GlossDiv": {
-            "title": "S",
-			"GlossList": {
-                "GlossEntry": {
-                    "ID": "SGML",
-					"SortAs": "SGML",
-					"GlossTerm": "Standard Generalized Markup Language",
-					"Acronym": "SGML",
-					"Abbrev": "ISO 8879:1986",
-					"GlossDef": {
-                        "para": "A meta-markup language, used to create markup languages such as DocBook.",
-						"GlossSeeAlso": ["GML", "XML"]
-                    },
-					"GlossSee": "markup"
-                }
-            }
+    "scalar1": "abc",
+    "scalar2": "def",
+    "obj": {
+        "okey1": "abc",
+        "okey2": "def"
+    },
+    "ilist": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+    ],
+    "mixed": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        {
+            "okey1": "abc",
+            "okey2": "def"
         }
-    }
+    ],
+    "olist1": [
+        {
+            "okey1": "abc",
+            "okey2": "def"
+        },
+        {
+            "okey1": "abc",
+            "okey2": "def"
+        }
+    ],
+    "olist2": [
+        {
+            "okey1": "abc",
+            "okey2": [
+                1.0,
+                2.0
+            ]
+        },
+        {
+            "okey1": "abc",
+            "okey2": [
+                1.0,
+                2.0
+            ]
+        }
+    ]
 }
-
-````
-
-into: 
-
 ```
 {
-	"glossary.title": "example glossary",
-	"glossary.GlossDiv.title": "S",
-	"glossary.GlossDiv.GlossList.GlossEntry.ID": "SGML",
-	"glossary.GlossDiv.GlossList.GlossEntry.SortAs": "SGML",
-	"glossary.GlossDiv.GlossList.GlossEntry.GlossTerm": "Standard Generalized Markup Language",
-	"glossary.GlossDiv.GlossList.GlossEntry.Acronym": "SGML",
-	"glossary.GlossDiv.GlossList.GlossEntry.Abbrev": "ISO 8879:1986",
-	"glossary.GlossDiv.GlossList.GlossEntry.GlossDef.para": "A meta-markup language, used to create markup languages such as DocBook.",
-	"glossary.GlossDiv.GlossList.GlossEntry.GlossDef.GlossSeeAlso[0]": "GML",
-	"glossary.GlossDiv.GlossList.GlossEntry.GlossDef.GlossSeeAlso[1]": "XML",
-	"glossary.GlossDiv.GlossList.GlossEntry.GlossSee": "markup"
+	"scalar1": "abc",
+	"scalar2": "def",
+	"obj.okey1": "abc",
+	"obj.okey2": "def",
+	"ilist[0]": 1,
+	"ilist[1]": 2,
+	"ilist[2]": 3,
+	"ilist[3]": 4,
+	"ilist[4]": 5,
+	"mixed[0]": 1,
+	"mixed[1]": 2,
+	"mixed[2]": 3,
+	"mixed[3]": 4,
+	"mixed[4].okey1": "abc",
+	"mixed[4].okey2": "def",
+	"olist1[0].okey1": "abc",
+	"olist1[0].okey2": "def",
+	"olist1[1].okey1": "abc",
+	"olist1[1].okey2": "def",
+	"olist2[0].okey1": "abc",
+	"olist2[0].okey2[0]": 1,
+	"olist2[0].okey2[1]": 2,
+	"olist2[1].okey1": "abc",
+	"olist2[1].okey2[0]": 1,
+	"olist2[1].okey2[1]": 2
 }
 ```
 
