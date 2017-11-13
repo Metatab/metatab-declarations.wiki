@@ -74,6 +74,11 @@ For instance, [this JSON Example file](http://json.org/example.html), can be run
     ]
 }
 ```
+
+Is flattened to:
+
+```json
+
 {
 	"scalar1": "abc",
 	"scalar2": "def",
